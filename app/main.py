@@ -24,7 +24,9 @@ app = FastAPI(
 )
 
 # allow the frontend origin to make browser requests to this API
-allow_origins_list = [o.strip() for o in settings.ALLOWED_ORIGINS.split(",") if o.strip()]
+allow_origins_list = [
+    o.strip() for o in settings.ALLOWED_ORIGINS.split(",") if o.strip()
+]
 app.add_middleware(
     CORSMiddleware,
     allow_origins=allow_origins_list,

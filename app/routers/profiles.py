@@ -63,7 +63,7 @@ def _validate_avatar(data: bytes, content_type: str | None) -> str:
 @router.post("/me/avatar", response_model=AvatarUploadOut)
 def upload_my_avatar(
     file: UploadFile = File(...),
-    db: Session = Depends(get_db),
+    db: Session = Depends(get_db), 
     current_user: User = Depends(require_role(UserRole.CLIENT, UserRole.FREELANCER)),
 ):
     # read one byte beyond the limit so oversized uploads are rejected without storing them
