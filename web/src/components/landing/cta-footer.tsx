@@ -1,6 +1,7 @@
 import Link from "next/link";
 import { ArrowRight } from "lucide-react";
 import { buttonVariants } from "@/components/ui/button";
+import Image from "next/image";
 
 // Final conversion banner and clean structured footer.
 export function CtaFooter() {
@@ -49,14 +50,13 @@ export function CtaFooter() {
       <footer className="border-t border-border bg-background">
         <div className="mx-auto flex max-w-6xl flex-col items-start justify-between gap-8 px-4 py-12 sm:flex-row sm:items-center sm:px-6">
           <div>
+            {/* Brand mark */}
             <Link
               href="/"
-              className="flex items-center gap-2 text-base font-bold text-foreground"
+              className="flex items-center gap-2 text-lg font-bold tracking-tight text-foreground hover:opacity-85 transition-opacity"
             >
-              <span className="flex h-6 w-6 items-center justify-center rounded-md bg-primary text-xs font-bold text-primary-foreground">
-                P
-              </span>
-              ProLance
+              <Image src="/pro.webp" alt="ProLance" width={50} height={50} />
+              <span className="hidden sm:inline">Prolance</span>
             </Link>
             <p className="mt-2 text-xs text-muted-foreground">
               Clear proposals, structured contracts, and calm delivery.
@@ -64,22 +64,37 @@ export function CtaFooter() {
           </div>
 
           <div className="flex flex-wrap gap-x-6 gap-y-2 text-sm text-muted-foreground">
-            <a href="#how-it-works" className="hover:text-foreground transition-colors">
+            <a
+              href="#how-it-works"
+              className="hover:text-foreground transition-colors"
+            >
               How it works
             </a>
-            <a href="#why-prolance" className="hover:text-foreground transition-colors">
+            <a
+              href="#why-prolance"
+              className="hover:text-foreground transition-colors"
+            >
               Why ProLance
             </a>
-            <a href="#categories" className="hover:text-foreground transition-colors">
+            <a
+              href="#categories"
+              className="hover:text-foreground transition-colors"
+            >
               Categories
             </a>
             <a href="#faq" className="hover:text-foreground transition-colors">
               FAQ
             </a>
-            <Link href="/login" className="hover:text-foreground transition-colors">
+            <Link
+              href="/login"
+              className="hover:text-foreground transition-colors"
+            >
               Sign in
             </Link>
-            <Link href="/register" className="hover:text-foreground transition-colors">
+            <Link
+              href="/register"
+              className="hover:text-foreground transition-colors"
+            >
               Register
             </Link>
           </div>
